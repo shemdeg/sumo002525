@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SUMO - Search results for your query. | SUMO - ძიების შედეგები თქვენი მოთხოვნისთვის.">
+    <meta name="keywords" content="sumo, სუმო, discount website, marketplace, online shopping, deals, search, results, ძიება, შედეგები">
+    <title>Search Results</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="nav.css">
+    <style>
+        @font-face {
+            font-family: 'TBCContractica';
+            src: url('./font/TBCContracticaCAPS-Light.ttf') format('truetype');
+            font-weight: 300; /* Light */
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'TBCContractica';
+            src: url('./font/TBCContracticaCAPS-Regular.ttf') format('truetype');
+            font-weight: normal; /* Regular (400) */
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'TBCContractica';
+            src: url('./font/TBCContracticaCAPS-Bold.ttf') format('truetype');
+            font-weight: bold; /* Bold (700) */
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'TBCContractica';
+            src: url('./font/TBCContracticaCAPS-Black.ttf') format('truetype');
+            font-weight: 900; /* Black */
+            font-style: normal;
+        }
+
+        :root {
+            --background: #ffffff;
+            --accent: #f1560e;
+            --text: #000000;
+            --muted-text: #888888;
+            --header-height: 70px;
+            --navbar:var(--accent);
+            --navbar-text:#fff;
+        }
+        body {
+            font-family: 'TBCContractica', sans-serif;
+            margin: 0;
+            background-color: #f5f5f5;
+        }
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: calc(var(--header-height) + 24px) 24px 24px 24px;
+        }
+
+        /* --- Search Results --- */
+        .search-results-header {
+            padding: 24px 0;
+        }
+
+        .search-results-header h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .search-results-header p {
+            color: var(--muted-text);
+            margin: 4px 0 0 0;
+        }
+
+        .search-results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            padding-bottom: 48px;
+        }
+
+        .product-card {
+            text-decoration: none;
+            color: var(--text);
+            border-radius: 0;
+            overflow: hidden;
+            transition: box-shadow 0.2s;
+        }
+
+
+        
+        .product-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .product-card-image {
+            border-radius: 24px;
+            width: 100%;
+            padding-top: 100%; /* 1:1 Aspect Ratio */
+            position: relative;
+            background-color: #f0f0f0;
+        }
+
+        .product-card-image img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 24px;
+        }
+
+        .product-card-info {
+            padding: 12px;
+        }
+
+        .product-card-name {
+            font-weight: bold;
+            margin: 0 0 4px 0;
+            /* Truncate long text */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-card-price-wrapper {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .product-card-new-price {
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+        .product-card-old-price {
+            font-size: 0.9rem;
+            color: var(--muted-text);
+            text-decoration: line-through;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="nav-placeholder"></div>
+    <main class="content-wrapper">
+        <div class="search-results-header">
+            <h1 id="search-title">Search Results</h1>
+            <p id="search-count">Searching...</p>
+        </div>
+        <div class="search-results-grid" id="search-results-grid">
+            <!-- Search results will be populated here by JavaScript -->
+        </div>
+    </main>
+    <script src="nav.js"></script>
+    <script>
+        async function handleSearch() {
+            // --- Helper to track search activity ---
+            function trackSearchActivity(query) {
+                const session = JSON.parse(localStorage.getItem('user_session'));
+                if (!session || !session.isLoggedIn || !query) return;
+
+                const activityKey = `user_activity_${session.userId}`;
+                let activity = JSON.parse(localStorage.getItem(activityKey)) || {
+                    searches: []
+                };
+                
+                // Add search query to the beginning of the list
+                const recentSearches = activity.searches || [];
+                recentSearches.unshift(query.toLowerCase());
+                // Keep unique recent searches, limit to 20
+                activity.searches = [...new Set(recentSearches)].slice(0, 20);
+                localStorage.setItem(activityKey, JSON.stringify(activity));
+            }
+            const db = await getDatabase();
+            if (!db) return;
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const query = urlParams.get('search_key');
+
+            const searchInput = document.querySelector('.search-bar input');
+            const searchTitle = document.getElementById('search-title');
+            const searchCount = document.getElementById('search-count');
+            const resultsGrid = document.getElementById('search-results-grid');
+
+            if (query) {
+                trackSearchActivity(query); // Track this search
+
+                if (searchInput) {
+                    searchInput.value = query; // Set search bar value from URL
+                }
+                document.title = `SUMO - Results for "${query}"`;
+                searchTitle.textContent = `Results for "${query}"`;
+
+                const lowerCaseQuery = query.toLowerCase();
+                const results = [];
+                for (const catKey in db.categories) {
+                    db.categories[catKey].products.forEach(product => {
+                        if (product.name.toLowerCase().includes(lowerCaseQuery) || product.description.toLowerCase().includes(lowerCaseQuery)) {
+                            results.push(product);
+                        }
+                    });
+                }
+
+                searchCount.textContent = `${results.length} result(s) found.`;
+                resultsGrid.innerHTML = ''; // Clear previous results
+
+                if (results.length > 0) {
+                    results.forEach(product => {
+                        const oldPriceHtml = product.old_price ? `<span class="product-card-old-price">₾${product.old_price.toFixed(2)}</span>` : '';
+
+                        const productCard = document.createElement('a');
+                        productCard.href = `/product.html?id=${product.id}`;
+                        productCard.className = 'product-card';
+                        productCard.innerHTML = `
+                            <div class="product-card-image">
+                                <img src="${product.images[0]}" alt="${product.name}">
+                            </div>
+                            <div class="product-card-info">
+                                <h3 class="product-card-name">${product.name}</h3>
+                                <div class="product-card-price-wrapper">
+                                    <span class="product-card-new-price">₾${product.price.toFixed(2)}</span>
+                                    ${oldPriceHtml}
+                                </div>
+                            </div>
+                        `;
+                        resultsGrid.appendChild(productCard);
+                    });
+                }
+            } else {
+                searchTitle.textContent = 'No search query provided';
+                searchCount.textContent = 'Please enter a search term in the bar above.';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            handleSearch();
+        });
+    </script>
+</body>
+</html>

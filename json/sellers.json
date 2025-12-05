@@ -1,0 +1,31 @@
+{
+  "sellers": [
+    {
+      "id": "seller001",
+      "name": "Zoommer",
+      "logo": "https://scontent.ftbs5-2.fna.fbcdn.net/v/t39.30808-6/356412191_681037227387112_1824059540046148919_n.png?_nc_cat=1&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=Yt-tYMuxIvEQ7kNvwEww2XJ&_nc_oc=AdkJTYswepv5o2pfEu34dpKS1k-frkEbhN4pddzzZ2dRV610uzN4iRgMYy5s5qcPxpE&_nc_zt=23&_nc_ht=scontent.ftbs5-2.fna&_nc_gid=vEeuoLLZ1w2xwKXw49Dcuw&oh=00_Afi1tUBUhJPo__Ko3yIlLWHO6oGnr1QwJt4LgnTUQfy7mQ&oe=692E659D",
+      "description": "A leading electronics retailer in Georgia, offering a wide range of products and excellent customer service.",
+      "followers": 125000,
+      "items_sold": 500000,
+      "rating": 4.8
+    },
+    {
+      "id": "seller002",
+      "name": "Temu",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Temu_logo_icon.svg/600px-Temu_logo_icon.svg.png?20250215033255",
+      "description": "A leading electronics retailer in Georgia, offering a wide range of products and excellent customer service.",
+      "followers": 280000,
+      "items_sold": 7800000,
+      "rating": 4.7
+    },
+    {
+      "id": "seller003",
+      "name": "Dressup.ge",
+      "logo": "https://scontent.ftbs5-2.fna.fbcdn.net/v/t39.30808-6/274703012_288494366719775_3587304326871447675_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=eNV17QWpCJsQ7kNvwE-Uh7l&_nc_oc=Adm3LQb6_xSMZdTnXWoBufY8CUd4if1Ni4eQuTXfKKlncoVa1sO9HyDni5bWUik5FnA&_nc_zt=23&_nc_ht=scontent.ftbs5-2.fna&_nc_gid=sGFcdeXzW5rioEB6rKKsmQ&oh=00_AfhCRgcvQOjo-IqNPbyRVLSxOdfgGTeGbd0eutt4BYgesg&oe=692ECB16",
+      "description": "Your destination for fashion and apparel from top brands.",
+      "followers": 75000,
+      "items_sold": 150000,
+      "rating": 4.9
+    }
+  ]
+}

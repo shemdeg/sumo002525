@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SUMO - Find deals and stores near you on the map. | SUMO - იპოვეთ შეთავაზებები და მაღაზიები თქვენს გარშემო რუკაზე.">
+    <meta name="keywords" content="sumo, სუმო, discount website, marketplace, online shopping, deals, map, location, address, რუკა, ლოკაცია, მისამართი">
+    <title>Map</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        @font-face {
+            font-family: 'TBCContractica';
+            src: url('./font/TBCContracticaCAPS-Light.ttf') format('truetype');
+            font-weight: 300; /* Light */
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'TBCContractica';
+            src: url('./font/TBCContracticaCAPS-Regular.ttf') format('truetype');
+            font-weight: normal; /* Regular (400) */
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'TBCContractica';
+            src: url('./font/TBCContracticaCAPS-Bold.ttf') format('truetype');
+            font-weight: bold; /* Bold (700) */
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'TBCContractica';
+            src: url('./font/TBCContracticaCAPS-Black.ttf') format('truetype');
+            font-weight: 900; /* Black */
+            font-style: normal;
+        }
+
+        :root {
+            --background: #ffffff;
+            --accent: #f1560e;
+            --text: #000000;
+            --muted-text: #888888;
+            --header-height: 70px;
+            --navbar:var(--accent);
+            --navbar-text:#fff;
+        }
+
+        body {
+            font-family: 'TBCContractica', sans-serif;
+            margin: 0;
+            background-color: var(--background);
+            color: var(--text);
+        }
+        
+        .content-wrapper {
+            padding-top: var(--header-height);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--header-height) 0 0 0;
+        }
+
+        .main-header {
+            background-color: var(--navbar);
+            height: var(--header-height);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: top 0.3s ease-in-out;
+            border-bottom: 0px solid #e0e0e0;
+        }
+        
+        .header-hidden {
+            top: -80px; /* Hide the header */
+        }
+
+        .navbar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            max-width: 1200px;
+            margin: 0 auto; /* Center the content */
+            padding: 0px 48px; /* Maintain side padding */
+            gap: 32px; /* Added gap for spacing */
+        }
+
+        .navbar-left, .navbar-right {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0; /* Prevent left/right sections from shrinking */
+        }
+        
+        .navbar-center {
+            flex-grow: 1;
+            min-width: 0; /* Allow the center to shrink if needed */
+            height: 100%;
+            box-sizing: border-box; /* Include padding in height calculation */
+            display: flex; /* Added for vertical alignment */
+            align-items: center; /* Added for vertical alignment */
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--navbar-text);
+            user-select: none;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            border-radius: 999px;
+            padding: 8px 0px;
+            width: 100%; /* Will fill the .navbar-center container */
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            margin-left: 8px;
+            width: 100%;
+            font-size: 1rem;
+            font-family: 'TBCContractica', sans-serif;
+            font-weight: normal;
+            margin-right: 1rem;
+            padding-top: 5px;
+        }
+
+        .search-bar .material-symbols-rounded {
+            color: var(--muted-text);
+            margin-left: 1rem;
+            user-select: none;
+        }
+
+        .nav-button {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            padding: 12px 16px 8px 16px;
+            border-radius: 33px;
+            transition: background-color 0.2s;
+            white-space: nowrap; /* Prevent buttons from wrapping */
+            box-sizing: border-box;
+            user-select: none;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .nav-button:hover {
+            background-color: #00000036;
+        }
+
+        .nav-button .material-symbols-rounded {
+            margin-right: 0px;
+        }
+        
+        .sign-in {
+            background-color: var(--accent);
+            color: white;
+            margin-left: 16px;
+        }
+
+        .material-symbols-rounded {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 600,
+          'GRAD' -50,
+          'opsz' 24;
+        }
+
+        .category-arrow {
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 24px;
+        }
+
+        .category-button-container:hover .category-arrow {
+            transform: translateY(-2px) rotate(180deg);
+        }
+
+        /* --- Category Popup --- */
+        .category-button-container {
+            position: relative; /* Needed for popup positioning */
+        }
+
+        .category-popup {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px);
+            transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.25s;
+            position: absolute;
+            top: calc(100% + 15px); /* Position below the button with a small gap */
+            left: 0;
+            background-color: var(--background);
+            border: 1px solid #e0e0e0;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 1100;
+            padding: 16px;
+            width: 600px; /* Adjust width as needed */
+        }
+
+        .category-popup.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .category-popup-content {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .category-item {
+            display: block;
+            text-decoration: none;
+            color: var(--text);
+            text-align: center;
+            padding: 15px 5px;
+            border-radius: 19px;
+        }
+
+        .category-item-image-wrapper {
+            width: 100%;
+            padding-top: 100%; /* 1:1 Aspect Ratio */
+            border-radius: 50%;
+            background-color: #d6d6d6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px auto; /* Center the circle */
+            overflow: hidden;
+            position: relative;
+            transition: background-color 0.2s;
+        }
+
+        .category-item:hover{
+            background-color: #0000000e;
+        }
+
+        .category-item-image-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="navbar-content">
+            <div class="navbar-logo">
+                                <a href="/index.html" class="logo">
+                    <img src="logo/sumo_logo_2.png" alt="SUMO logo" style="height: 40px;">
+                </a>
+            </div>
+            <div class="navbar-left">
+                <div class="category-button-container">
+                    <div class="nav-button category-button">
+                        კატეგორიები<span class="material-symbols-rounded category-arrow">expand_more</span>
+                    </div>
+                    <div class="category-popup">
+                        <div class="category-popup-content"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="navbar-center">
+                <div class="search-bar">
+                    <span class="material-symbols-rounded">search</span>
+                    <input type="text" placeholder="Search products...">
+                </div>
+            </div>
+            <div class="navbar-right">
+                <a href="/favorites.html" class="nav-button cart-button">
+                    <span class="material-symbols-rounded">shopping_cart</span>
+                </a>
+                <div id="auth-section">
+                    <a href="/signin.html" class="nav-button sign-in" id="auth-button">
+                        შესვლა
+                    </a>
+                    <div id="profile-menu-container" class="profile-menu-container">
+                        <div id="profile-pfp-trigger" class="profile-pfp-trigger"></div>
+                        <div id="profile-popup" class="profile-popup">
+                            <a href="/orders.html" class="profile-popup-item"><span class="material-symbols-rounded" style="color: var(--accent);">receipt_long</span>თქვენი შეკვეთები</a>
+                            <a href="/profile.html" class="profile-popup-item"><span class="material-symbols-rounded"style="color: var(--accent);">person</span>თქვენი პროფილი</a>
+                            <a href="/addresses.html" class="profile-popup-item"><span class="material-symbols-rounded"style="color: var(--accent);">home_pin</span>მისამართები</a>
+                            <a href="/history.html" class="profile-popup-item"><span class="material-symbols-rounded"style="color: var(--accent);">history</span>ისტორია</a>
+                            <hr class="popup-divider">
+                            <a href="#" id="signout-button" class="profile-popup-item"><span class="material-symbols-rounded">logout</span>გასვლა</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="content-wrapper">
+        <!-- Main content will go here -->
+        <div style="height: 3000px;"></div>
+    </main>
+    <script>
+        // This script will handle fetching the data from the JSON file.
+        async function getDatabase() {
+            try {
+                const response = await fetch('./json/products.json');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return await response.json();
+            } catch (error) {
+                console.error('Error fetching the database:', error);
+                return null;
+            }
+        }
+
+        function populateCategories(db) {
+            const popupContent = document.querySelector('.category-popup-content');
+            if (!db || !db.categories || !popupContent) return;
+
+            popupContent.innerHTML = ''; // Clear existing content
+
+            for (const key in db.categories) {
+                const category = db.categories[key];
+                const categoryUrl = `/category.html?cat=${key}`;
+
+                const item = document.createElement('a');
+                item.href = categoryUrl;
+                item.className = 'category-item';
+
+                item.innerHTML = `
+                    <div class="category-item-image-wrapper">
+                        <img src="${category.image}" alt="${category.name}">
+                    </div>
+                    <span>${category.name}</span>
+                `;
+                popupContent.appendChild(item);
+            }
+        }
+
+        async function initializeCategories() {
+            const db = await getDatabase();
+            populateCategories(db);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load the database when the page is ready
+            initializeCategories();
+
+            // --- Navbar scroll behavior ---
+            const header = document.querySelector('.main-header');
+            let lastScrollTop = 0;
+            const scrollThreshold = 10; // Only react to scrolls larger than 10px
+
+            window.addEventListener('scroll', function() {
+                let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+                // Make sure we're not at the top of the page
+                if (scrollTop > lastScrollTop && scrollTop > header.offsetHeight) {
+                    // Scrolling Down
+                    header.classList.add('header-hidden');
+                } else {
+                    // Scrolling Up
+                    header.classList.remove('header-hidden');
+                }
+
+                // For Mobile or negative scrolling
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+            }, false);
+
+            // --- Category Popup behavior ---
+            const categoryContainer = document.querySelector('.category-button-container');
+            const categoryPopup = document.querySelector('.category-popup');
+            let hidePopupTimeout;
+
+            categoryContainer.addEventListener('mouseenter', () => {
+                clearTimeout(hidePopupTimeout); // Cancel any pending hide action
+                categoryPopup.classList.add('visible');
+            });
+
+            categoryContainer.addEventListener('mouseleave', () => {
+                // Set a short delay before hiding the popup
+                hidePopupTimeout = setTimeout(() => {
+                    categoryPopup.classList.remove('visible');
+                }, 200); // 200ms delay
+            });
+
+            // If the mouse enters the popup itself, cancel the hide action
+            categoryPopup.addEventListener('mouseenter', () => {
+                clearTimeout(hidePopupTimeout);
+            });
+
+            // --- Auth Check ---
+            const session = JSON.parse(localStorage.getItem('user_session'));
+            const authButton = document.getElementById('auth-button'); // The "Sign In" button
+            const profileMenu = document.getElementById('profile-menu-container');
+            const pfpTrigger = document.getElementById('profile-pfp-trigger');
+
+            if (session && session.isLoggedIn) {
+                // User is logged in: hide sign-in button, show pfp
+                authButton.style.display = 'none';
+                profileMenu.style.display = 'block';
+
+                const userInitial = session.email ? session.email.charAt(0).toUpperCase() : '?';
+                pfpTrigger.innerHTML = `<div class="profile-pfp">${userInitial}</div>`;
+
+                const signoutButton = document.getElementById('signout-button');
+                if (signoutButton) {
+                    signoutButton.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        localStorage.removeItem('user_session');
+                        window.location.href = '/index.html'; // Redirect to home to refresh state
+                    });
+                }
+            } else {
+                authButton.style.display = 'flex';
+                profileMenu.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

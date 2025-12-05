@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SUMO - Seller page.">
+    <title>Seller</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="nav.css">
+    <style>
+        @font-face { font-family: 'TBCContractica'; src: url('./font/TBCContracticaCAPS-Regular.ttf') format('truetype'); font-weight: normal; }
+        @font-face { font-family: 'TBCContractica'; src: url('./font/TBCContracticaCAPS-Bold.ttf') format('truetype'); font-weight: bold; }
+
+        :root {
+            --background: #ffffff;
+            --accent: #f1560e;
+            --text: #000000;
+            --muted-text: #888888;
+            --header-height: 70px;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'TBCContractica', sans-serif;
+            margin: 0;
+            background-color: #f9f9f9;
+            color: var(--text);
+        }
+
+        .content-wrapper {
+            padding-top: var(--header-height);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: calc(var(--header-height) + 24px) 12px 12px 12px;
+        }
+
+        /* --- Seller Header (from product.html) --- */
+        .seller-header-container {
+            margin-bottom: 48px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            background-color: #fff;
+        }
+        .seller-info-top {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .seller-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+        .seller-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .seller-details { flex-grow: 1; }
+        .seller-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0;
+        }
+        .seller-stats-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: var(--muted-text);
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+        .seller-rating-group {
+            display: flex;
+            font-size: 1.2rem;
+            color: gold;
+            font-variation-settings: 'FILL' 1;
+        }
+        .seller-description {
+            margin-top: 16px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- Product Grid Styles (from index.html) --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            padding-bottom: 48px;
+        }
+        .product-card {
+            text-decoration: none;
+            color: var(--text);
+            border-radius: 0;
+            overflow: hidden;
+            transition: 0.2s;
+            background-color: #fff;
+            border-radius: 24px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .product-card-image {
+            width: 100%;
+            padding-top: 100%; /* 1:1 Aspect Ratio */
+            position: relative;
+            background-color: #ffffff;
+        }
+
+        .product-card-image img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 24px;
+            transition: 0.2s ease;
+        }
+
+        .product-card-image img:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.09);
+        }
+        .product-card-name {
+            font-weight: 500;
+            font-size: 1rem;
+            margin: 0 0 4px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .product-card-price-wrapper {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .product-card-new-price {
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+        .product-card-old-price {
+            font-size: 0.7rem;
+            color: var(--muted-text);
+            text-decoration: line-through;
+        }
+
+        /* --- Mobile Responsive Styles --- */
+        @media (max-width: 768px) {
+            .content-wrapper { padding-top: 130px; }
+            .seller-info-top { flex-direction: column; text-align: center; gap: 16px; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .product-card-price-wrapper { flex-direction: column; align-items: flex-start; }
+            .product-card-new-price { font-size: 1.2rem; }
+            .product-card-old-price { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="nav-placeholder"></div>
+    <main class="content-wrapper">
+        <div id="seller-header-placeholder"></div>
+        <section class="products-section">
+            <div class="product-grid" id="product-grid"></div>
+        </section>
+    </main>
+
+    <script src="nav.js"></script>
+    <script>
+        function formatNumber(num) {
+            if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+            if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+            return num;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const sellerId = urlParams.get('id');
+
+            const headerPlaceholder = document.getElementById('seller-header-placeholder');
+            const productGrid = document.getElementById('product-grid');
+
+            if (!sellerId) {
+                headerPlaceholder.innerHTML = '<h1>Seller not found.</h1>';
+                return;
+            }
+
+            try {
+                const [sellersRes, productsRes] = await Promise.all([
+                    fetch('./json/sellers.json'),
+                    fetch('./json/products.json')
+                ]);
+                const sellersDb = await sellersRes.json();
+                const productsDb = await productsRes.json();
+
+                const seller = sellersDb.sellers.find(s => s.id === sellerId);
+
+                if (seller) {
+                    document.title = seller.name;
+                    headerPlaceholder.innerHTML = `
+                        <div class="seller-header-container">
+                            <div class="seller-info-top">
+                                <div class="seller-logo"><img src="${seller.logo}" alt="${seller.name} logo"></div>
+                                <div class="seller-details">
+                                    <h1 class="seller-name">${seller.name}</h1>
+                                    <div class="seller-stats-wrapper">
+                                        <div class="seller-rating-group"><span class="material-symbols-rounded">star</span><strong>${seller.rating}</strong></div>
+                                        <span>•</span>
+                                        <span>${formatNumber(seller.followers)} Followers</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="seller-description">${seller.description}</p>
+                        </div>
+                    `;
+                } else {
+                    headerPlaceholder.innerHTML = '<h1>Seller not found.</h1>';
+                }
+
+                const sellerProducts = [];
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                for (const catKey in productsDb.categories) {
+                    productsDb.categories[catKey].products.forEach(product => {
+                        const expireDate = product.expire_date ? new Date(product.expire_date) : null;
+                        if (product.seller_id === sellerId && (!expireDate || expireDate >= today)) {
+                            sellerProducts.push(product);
+                        }
+                    });
+                }
+
+                if (sellerProducts.length > 0) {
+                    productGrid.innerHTML = '';
+                    sellerProducts.forEach(product => {
+                        const oldPriceHtml = product.old_price ? `<span class="product-card-old-price">₾${product.old_price.toFixed(2)}</span>` : '';
+                        const productCard = document.createElement('a');
+                        productCard.href = `/product.html?id=${product.id}`;
+                        productCard.className = 'product-card';
+                        productCard.innerHTML = `
+                            <div class="product-card-image"><img src="${product.images[0]}" alt="${product.name}"></div>
+                            <div class="product-card-info">
+                                <h3 class="product-card-name">${product.name}</h3>
+                                <div class="product-card-price-wrapper">
+                                    <span class="product-card-new-price">₾${product.price.toFixed(2)}</span>
+                                    ${oldPriceHtml}
+                                </div>
+                            </div>`;
+                        productGrid.appendChild(productCard);
+                    });
+                } else {
+                    productGrid.innerHTML = '<p>This seller has no products listed.</p>';
+                }
+
+            } catch (error) {
+                console.error('Error loading seller page:', error);
+                headerPlaceholder.innerHTML = '<h1>Error loading page data.</h1>';
+            }
+        });
+    </script>
+</body>
+</html>

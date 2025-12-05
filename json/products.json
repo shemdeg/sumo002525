@@ -1,0 +1,347 @@
+{
+  "categories": {
+    "electronics": {
+      "name": "ტექნიკა",
+      "image": "https://images.pexels.com/photos/356056/pexels-photo-356056.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      "products": [
+        {
+          "id": "elec001",
+          "seller_id": "seller001",
+          "name": "Apple iPhone 17 Pro e-SIM Only",
+          "old_price": 3799.99,
+          "price": 2899.99,
+          "description": "The latest iPhone with an advanced camera system and e-SIM support.",
+          "images": [
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2F9ad1dfc1-7036-4d5a-b8c1-5e28354a3b1d_Thumb.jpeg&w=384&q=100",
+            "https://zoommer.ge/images/thumbs/0200331_apple-iphone-15-pro-max-256gb-blue-titanium_550.jpeg"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "elec002",
+          "seller_id": "seller001",
+          "name": "Canon EOS R10 BODY 5331C046AA",
+          "old_price": 1649.00,
+          "price": 1199.00,
+          "description": "A lightweight and versatile mirrorless camera body, perfect for enthusiasts.",
+          "images": [
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2Ff2e1f749-e5da-4651-8e29-f23f744dcf06_Thumb.jpeg&w=384&q=100",
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2F5770b002-71ac-482f-8651-155475f998f1_Thumb.jpeg&w=384&q=100"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "elec003",
+          "seller_id": "seller001",
+          "name": "Canon EOS R10 RF-S 18-150mm 5331C048AA Black",
+          "old_price": 2099.00,
+          "price": 1499.00,
+          "description": "A complete camera kit with a versatile 18-150mm lens for all your photography needs.",
+          "images": [
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2F718ac577-05a2-4dd1-a5c5-d7c29fb21fba_Thumb.jpeg&w=384&q=100",
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2F2d131cd1-26be-4b18-92e8-d6fe4b7b1de2_Thumb.jpeg&w=384&q=100"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "elec004",
+          "seller_id": "seller001",
+          "name": "Sony MDR-ZX110AP Black",
+          "old_price": 69.99,
+          "price": 49.99,
+          "description": "Comfortable on-ear headphones with a built-in microphone for calls.",
+          "images": [
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2F18392b7d-0c80-453c-bd8f-287255c5ab67_Thumb.jpeg&w=384&q=100"
+          ],
+          "expire_date": "2025-12-27"
+        },
+        {
+          "id": "elec005",
+          "seller_id": "seller001",
+          "name": "Sony Alpha 7S Mark III Black",
+          "old_price": 4500.00,
+          "price": 3899.00,
+          "description": "Professional full-frame mirrorless camera renowned for its low-light performance and 4K video.",
+          "images": [
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2F52440c83-ba94-4523-a9cd-8b463fc3442d_Thumb.webp&w=384&q=100",
+            "https://zoommer.ge/images/thumbs/0162972_kamera-sony-alpha-a7s-iii-body-ilce-7sm3b_550.jpeg"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "elec006",
+          "seller_id": "seller001",
+          "name": "JBL GO 4 Black",
+          "old_price": 179.99,
+          "price": 99.99,
+          "description": "Ultra-portable Bluetooth speaker with bold sound and a waterproof design, perfect for adventures on the go.",
+          "images": [
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2F131c2778-a8a1-4d5b-9911-651cd9c2d19e_Thumb.jpeg&w=384&q=100",
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2F28c28efe-cce7-46f0-86b9-c46531f458fd_Thumb.jpeg&w=384&q=100"
+          ],
+          "expire_date": "2025-12-27"
+        },
+        {
+          "id": "elec007",
+          "seller_id": "seller001",
+          "name": "JBL Charge 6 Black",
+          "old_price": 549.00,
+          "price": 399.00,
+          "description": "Powerful portable Bluetooth speaker with a built-in powerbank to charge your devices. Enjoy deep bass and long playtime.",
+          "images": [
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2F29e7a9bf-e4af-4fad-8429-b3baef87d364_Thumb.jpeg&w=384&q=100",
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2Fb38d5d2a-d1a8-472f-9d39-df746b383550_Thumb.jpeg&w=384&q=100"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "elec008",
+          "seller_id": "seller001",
+          "name": "Apple Macbook Air 13 inch 2025 MC6T4LL/A M4 Chip 10c CPU 8c GPU 16GB/256GB SSD Sky Blue",
+          "old_price": 4599.00,
+          "price": 2099.00,
+          "description": "The future of laptops is here. The new Macbook Air with the revolutionary M4 chip delivers unprecedented performance and efficiency in a stunningly thin and light design.",
+          "images": [
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2F69b14537-5512-43ce-8123-3164882685a0_Thumb.jpeg&w=384&q=100",
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2Fc36e8bd2-aa48-4097-b1cb-062216d09906_Thumb.jpeg&w=384&q=100",
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2F344438de-3bd5-4fcc-aa9b-356ecea04ff6_Thumb.jpeg&w=384&q=100"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "elec009",
+          "seller_id": "seller002",
+          "name": "1pc 7-in-1 EU Power Board, Power Board Surge Protector, 3 AC Sockets 2 USB 2 Type-C",
+          "old_price": 89.99,
+          "price": 59.99,
+          "description": "A versatile 7-in-1 power board with surge protection. Features 3 AC sockets, 2 USB-A ports, and 2 Type-C ports to charge all your devices simultaneously. Ideal for home and office use.",
+          "images": [
+            "https://img.kwcdn.com/product/fancy/80543244-157e-4f71-82e0-a01286f7c6fb.jpg?imageView2/2/w/800/q/70/format/avif",
+            "https://img.kwcdn.com/product/fancy/3e6af4de-10fd-49d8-8c7b-b75185c77677.jpg?imageView2/2/w/800/q/70/format/avif",
+            "https://img.kwcdn.com/product/fancy/dafd10f6-c0ad-490d-bb9b-cb72d50608c9.jpg?imageView2/2/w/800/q/70/format/avif"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "elec010",
+          "seller_id": "seller002",
+          "name": "2-in-1 Adapter Charging and Listening Dual Function Lightning Adapter with 3.5mm Interface Suitable for iPhone",
+          "old_price": 49.99,
+          "price": 29.99,
+          "description": "A convenient 2-in-1 adapter for iPhone users. Allows you to charge your device and listen to music with 3.5mm headphones at the same time.",
+          "images": [
+            "https://img.kwcdn.com/product/fancy/7d6d36e5-cb1b-499e-b70b-f190a6288ca3.jpg?imageView2/2/w/800/q/70/format/avif",
+            "https://img.kwcdn.com/product/fancy/2df01134-20e6-486a-a615-7c66e7ff1f03.jpg?imageView2/2/w/800/q/70/format/avif"
+          ],
+          "expire_date": "2025-12-27"
+        }
+        ,
+        {
+          "id": "elec011",
+          "seller_id": "seller001",
+          "name": "Canon EOS 6D Mark II Body",
+          "old_price": 3499.00,
+          "price": 1999.00,
+          "description": "A full-frame DSLR camera that offers a powerful blend of performance and features for both photographers and videographers.",
+          "images": [
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fzoommer-images%2Fthumbs%2F0108390_canon-eos-6d-mark-ii-body_550.png&w=384&q=100",
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fzoommer-images%2Fthumbs%2F0108391_canon-eos-6d-mark-ii-body_550.png&w=384&q=100"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "elec012",
+          "seller_id": "seller001",
+          "name": "Apple iPhone 16 | 128GB Black",
+          "old_price": 3599.00,
+          "price": 3299.00,
+          "description": "The new iPhone 16 with 128GB of storage, featuring the latest advancements in mobile technology.",
+          "images": [
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2Ffaac31ed-4c95-40c1-b37d-00cbbfcf9c6f_Thumb.png&w=384&q=100",
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2F0b2c9e15-bf12-4c99-90b3-fe3b3c756bfe_Thumb.png&w=384&q=100",
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2Fb67a1301-981b-4b89-8961-fad20c02ef05_Thumb.jpeg&w=384&q=100"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "elec013",
+          "seller_id": "seller001",
+          "name": "Apple iPhone 16 Pro Max | 512GB Black Titanium",
+          "old_price": 5599.00,
+          "price": 5299.00,
+          "description": "The top-of-the-line iPhone 16 Pro Max with a massive 512GB of storage and a sleek Black Titanium finish.",
+          "images": [
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2Fa762c6f3-d551-44b0-add5-079b739b8ec7_Thumb.png&w=384&q=100",
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2F7f92c630-ad74-4414-ab6e-cd78525e3575_Thumb.png&w=384&q=100"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "elec014",
+          "seller_id": "seller001",
+          "name": "Canon EOS 4000D EF-S 18-55 III KIT Black",
+          "old_price": 1299.00,
+          "price": 999.00,
+          "description": "An ideal entry-level DSLR camera kit for beginners, featuring an 18-55mm lens to start your photography journey.",
+          "images": [
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fzoommer-images%2Fthumbs%2F0092054_canon-eos-4000d-ef-s-18-55-iii-kit-black_550.png&w=384&q=100",
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fzoommer-images%2Fthumbs%2F0092056_canon-eos-4000d-ef-s-18-55-iii-kit-black_550.png&w=384&q=100",
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fzoommer-images%2Fthumbs%2F0092057_canon-eos-4000d-ef-s-18-55-iii-kit-black_550.png&w=384&q=100"
+          ],
+          "expire_date": "2025-12-27"
+        },
+        {
+          "id": "elec015",
+          "seller_id": "seller001",
+          "name": "DJI RS 4 Pro Black",
+          "old_price": 2549.00,
+          "price": 2299.00,
+          "description": "A professional-grade camera stabilizer designed for cinematic filmmaking, offering enhanced stability and intelligent features.",
+          "images": [
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2F409f4449-5470-4c0d-923f-b951339f820a_Thumb.jpeg&w=384&q=100",
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2Fdb5242e8-ca04-4e44-86d1-8f513dcd4d95_Thumb.jpeg&w=384&q=100",
+            "https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2F94ad67d1-354e-4320-833d-3d506f8c9821_Thumb.jpeg&w=384&q=100"
+          ],
+          "expire_date": "2025-12-31"
+        }
+      ]
+    },
+    "books": {
+      "name": "წიგნები",
+      "image": "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      "products": []
+    },
+    "clothing": {
+      "name": "ტანსაცმელი",
+      "image": "https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      "products": [
+        {
+          "id": "cloth001",
+          "seller_id": "seller003",
+          "name": "Jack&Jones - JJIALEX JJORIGINAL NS 336 BF",
+          "old_price": 249.99,
+          "price": 179.99,
+          "description": "Classic original fit jeans from Jack & Jones, a staple for any wardrobe.",
+          "images": [
+            "https://media.dressup.ge/2887488-thickbox_default/jackjones-jjialex-jjoriginal-ns-336-bf.webp",
+            "https://media.dressup.ge/2887499-thickbox_default/jackjones-jjialex-jjoriginal-ns-336-bf.webp",
+            "https://media.dressup.ge/2887400-thickbox_default/jackjones-jjialex-jjoriginal-ns-336-bf.webp",
+            "https://media.dressup.ge/2887433-thickbox_default/jackjones-jjialex-jjoriginal-ns-336-bf.webp"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "cloth002",
+          "seller_id": "seller003",
+          "name": "ONLY - ONLBLAKE LIFE COAT CS OTW",
+          "old_price": 399.00,
+          "price": 299.00,
+          "description": "A stylish and comfortable life coat from ONLY, perfect for cooler weather.",
+          "images": [
+            "https://media.dressup.ge/2896893-thickbox_default/only-onlblake-life-coat-cs-otw.webp",
+            "https://media.dressup.ge/2896926-thickbox_default/only-onlblake-life-coat-cs-otw.webp"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "cloth003",
+          "seller_id": "seller003",
+          "name": "Jack Wolfskin - WILD PLACES 3IN1 JKT W",
+          "old_price": 799.00,
+          "price": 649.00,
+          "description": "A versatile 3-in-1 jacket from Jack Wolfskin, designed for wild places and everyday adventures.",
+          "images": [
+            "https://media.dressup.ge/2884815-thickbox_default/jack-wolfskin-wild-places-3in1-jkt-w.webp",
+            "https://media.dressup.ge/2884870-thickbox_default/jack-wolfskin-wild-places-3in1-jkt-w.webp",
+            "https://media.dressup.ge/2884848-thickbox_default/jack-wolfskin-wild-places-3in1-jkt-w.webp"
+          ],
+          "expire_date": "2025-12-27"
+        },
+        {
+          "id": "cloth004",
+          "seller_id": "seller003",
+          "name": "Adidas - Trefoil Essentials Tee",
+          "old_price": 129.99,
+          "price": 99.99,
+          "description": "A classic Adidas tee with the iconic Trefoil logo, perfect for everyday wear.",
+          "images": [
+            "https://media.dressup.ge/2904593-thickbox_default/adidas-trefoil-essentials-tee.webp",
+            "https://media.dressup.ge/2904604-thickbox_default/adidas-trefoil-essentials-tee.webp"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "cloth005",
+          "seller_id": "seller003",
+          "name": "Adidas - Adizero Running Tee",
+          "old_price": 159.99,
+          "price": 119.99,
+          "description": "A lightweight and breathable running tee from the Adizero collection, designed for performance.",
+          "images": [
+            "https://media.dressup.ge/2903284-thickbox_default/adidas-adizero-running-tee.webp",
+            "https://media.dressup.ge/2903295-thickbox_default/adidas-adizero-running-tee.webp"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "cloth006",
+          "seller_id": "seller003",
+          "name": "GUESS - NICCO POLO NECK SWEATSHIRT",
+          "old_price": 349.99,
+          "price": 279.99,
+          "description": "A stylish polo neck sweatshirt from GUESS, combining comfort and modern design.",
+          "images": [
+            "https://media.dressup.ge/2862463-thickbox_default/guess-nicco-polo-neck-sweatshirt.webp",
+            "https://media.dressup.ge/2862485-thickbox_default/guess-nicco-polo-neck-sweatshirt.webp"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "cloth007",
+          "seller_id": "seller003",
+          "name": "ONLY & SONS - ONSMOVE REG BRUSHED HALF ZIP KNIT",
+          "old_price": 199.99,
+          "price": 149.99,
+          "description": "A regular fit, brushed half-zip knit sweater from ONLY & SONS, perfect for a smart-casual look.",
+          "images": [
+            "https://media.dressup.ge/2774782-thickbox_default/only-sons-onsmove-reg-brushed-half-zip-knit.webp",
+            "https://media.dressup.ge/2774815-thickbox_default/only-sons-onsmove-reg-brushed-half-zip-knit.webp"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "cloth008",
+          "seller_id": "seller003",
+          "name": "Adidas - Own The Run Melange Tee",
+          "old_price": 139.99,
+          "price": 109.99,
+          "description": "A comfortable and breathable running tee from Adidas, designed to help you own your run.",
+          "images": [
+            "https://media.dressup.ge/2901645-thickbox_default/adidas-own-the-run-melange-tee.webp",
+            "https://media.dressup.ge/2901656-thickbox_default/adidas-own-the-run-melange-tee.webp"
+          ],
+          "expire_date": "2025-12-31"
+        },
+        {
+          "id": "cloth009",
+          "seller_id": "seller003",
+          "name": "VANS - W ESSENTIAL OS TEE Black",
+          "old_price": 119.99,
+          "price": 89.99,
+          "description": "An essential oversized black tee from VANS, offering a relaxed fit for everyday style.",
+          "images": [
+            "https://media.dressup.ge/2806605-thickbox_default/vans-w-essential-os-tee-black.webp",
+            "https://media.dressup.ge/2806616-thickbox_default/vans-w-essential-os-tee-black.webp"
+          ],
+          "expire_date": "2025-12-31"
+        }
+      ]
+    },
+    "home_goods": {
+      "name": "სახლის აქსესუარები",
+      "image": "https://images.pexels.com/photos/6489083/pexels-photo-6489083.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      "products": []
+    }
+  },
+  "users": {}
+}

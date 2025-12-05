@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SUMO - A new marketplace for amazing deals and discounts. | SUMO - ფასდაკლებების და შეთავაზებების ახალი მარკეტპლეისი.">
+    <meta name="keywords" content="sumo, სუმო, discount website, marketplace, online shopping, deals, home, main, მთავარი">
+    <title>Sumo</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="nav.css">
+    <style>
+        @font-face {
+            font-family: 'TBCContractica';
+            src: url('./font/TBCContracticaCAPS-Light.ttf') format('truetype');
+            font-weight: 300; /* Light */
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'TBCContractica';
+            src: url('./font/TBCContracticaCAPS-Regular.ttf') format('truetype');
+            font-weight: normal; /* Regular (400) */
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'TBCContractica';
+            src: url('./font/TBCContracticaCAPS-Bold.ttf') format('truetype');
+            font-weight: bold; /* Bold (700) */
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'TBCContractica';
+            src: url('./font/TBCContracticaCAPS-Black.ttf') format('truetype');
+            font-weight: 900; /* Black */
+            font-style: normal;
+        }
+        
+        :root {
+            --background: #ffffff;
+            --accent: #f1560e;
+            --text: #000000;
+            --muted-text: #888888;
+            --header-height: 80px;
+            --navbar:var(--accent);
+            --navbar-text:#fff;
+        }
+
+        body {
+            font-family: 'TBCContractica', sans-serif;
+            margin: 0;
+            background-color: var(--background);
+            color: var(--text);
+        }
+
+        .content-wrapper {
+            padding-top: var(--header-height);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: calc(var(--header-height) + 70px) 12px 12px 12px;
+        }
+
+        /* --- Cover Carousel --- */
+        .cover-carousel-container {
+            position: relative;
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .cover-carousel-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .cover-carousel-slide {
+            flex: 0 0 100%;
+            width: 100%;
+            aspect-ratio: 16 / 4; /* Adjust aspect ratio as needed */
+        }
+
+        .cover-carousel-slide img {
+            width: 100%;
+            height: 100%;
+            display: block; /* Fix for small gap below image */
+            object-fit: cover;
+        }
+
+        .carousel-dots-container {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+        }
+
+        .carousel-dot.active {
+            background-color: white;
+            transform: scale(1.2);
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.7);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 11;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            transition: background-color 0.2s, transform 0.2s;
+            color: #333;
+        }
+
+        .carousel-arrow:hover {
+            background-color: #fff;
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .carousel-arrow.prev {
+            left: 24px;
+        }
+
+        .carousel-arrow.next {
+            right: 24px;
+        }
+
+        /* --- Horizontal Product Carousel (for Recently Viewed) --- */
+        .horizontal-product-carousel {
+            position: relative;
+        }
+
+        .h-carousel-wrapper {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 20px;
+            padding: 10px 0; /* Add some padding for shadow visibility */
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none;  /* IE and Edge */
+        }
+
+        .h-carousel-wrapper::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, and Opera */
+        }
+
+        .h-carousel-wrapper .product-card {
+            flex: 0 0 200px; /* Set a fixed width for each card */
+            width: 200px;
+        }
+
+        .h-carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-60%); /* Adjust vertical alignment */
+            z-index: 10;
+            display: none; /* Hidden by default, shown by JS if needed */
+        }
+
+        .h-carousel-arrow.prev { left: -20px; }
+        .h-carousel-arrow.next { right: -20px; }
+        .h-carousel-arrow.visible { display: flex; }
+
+
+        /* --- Product Grid --- */
+        .products-section {
+            margin-top: 48px;
+        }
+
+        .products-section h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 24px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            padding-bottom: 48px;
+        }
+
+        .product-card {
+            text-decoration: none;
+            color: var(--text);
+            border-radius: 0;
+            overflow: hidden;
+            transition: 0.2s;
+            background-color: #fff;
+            border-radius: 24px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .product-card-image {
+            width: 100%;
+            padding-top: 100%; /* 1:1 Aspect Ratio */
+            position: relative;
+            background-color: #ffffff;
+        }
+
+        .product-card-image img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 24px;
+            transition: 0.2s ease;
+        }
+
+        .product-card-image img:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.09);
+        }
+
+        .product-card-info {
+            padding: 12px;
+        }
+
+        .product-card-name {
+            font-weight: bold;
+            margin: 0 0 4px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .product-card-price-wrapper {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .product-card-new-price {
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+        .product-card-old-price {
+            font-size: 0.7rem;
+            color: var(--muted-text);
+            text-decoration: line-through;
+        }
+
+        /* --- Mobile Responsive Styles --- */
+        @media (max-width: 768px) {
+            .content-wrapper {
+                padding-top: 130px; /* Adjusted top padding for taller mobile header */
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            .cover-carousel-slide {
+                aspect-ratio: 2 / 1; /* Taller aspect ratio for mobile */
+            }
+
+            .carousel-arrow {
+                display: none; /* Hide arrows on mobile */
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .product-card-new-price {
+                font-weight: bold;
+                color: var(--accent);
+                font-size: 1.2rem;
+            }
+            .product-card-old-price {
+                font-size: 0.9rem;
+                color: var(--muted-text);
+                text-decoration: line-through;
+            }
+
+            .product-card-price-wrapper {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            }
+    </style>
+</head>
+<body>
+    <div id="nav-placeholder"></div>
+    <main class="content-wrapper">
+        <div class="cover-carousel-container" id="cover-carousel">
+            <button class="carousel-arrow prev" id="prev-btn"><span class="material-symbols-rounded">arrow_back_ios_new</span></button>
+            <div class="carousel-dots-container" id="carousel-dots"></div>
+            <div class="cover-carousel-wrapper" id="carousel-wrapper">
+                <!-- Slides will be populated by JS -->
+            </div>
+            <button class="carousel-arrow next" id="next-btn"><span class="material-symbols-rounded">arrow_forward_ios</span></button>
+        </div>
+
+        <section class="products-section" id="recently-viewed-section" style="display: none;">
+            <h2>Recently Viewed</h2>
+            <div class="horizontal-product-carousel">
+                <button class="carousel-arrow h-carousel-arrow prev" id="rv-prev-btn"><span class="material-symbols-rounded">arrow_back_ios_new</span></button>
+                <div class="h-carousel-wrapper" id="recently-viewed-grid"></div>
+                <button class="carousel-arrow h-carousel-arrow next" id="rv-next-btn"><span class="material-symbols-rounded">arrow_forward_ios</span></button>
+            </div>
+        </section>
+
+        <section class="products-section">
+            <div class="product-grid" id="product-grid">
+                <!-- Products will be populated here -->
+            </div>
+        </section>
+    </main>
+    <script src="nav.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slidesData = [
+                { img: 'https://c8.alamy.com/comp/W0X80N/black-friday-sale-poster-modern-concept-for-cover-design-shopping-discount-promotion-sale-layout-background-for-business-promotion-and-advertising-vector-illustration-eps-10-W0X80N.jpg', alt: 'Random test image 1' },
+                { img: 'https://picsum.photos/1200/450?random=2', alt: 'Random test image 2' },
+                { img: 'https://picsum.photos/1200/450?random=3', alt: 'Random test image 3' }
+            ];
+
+            const wrapper = document.getElementById('carousel-wrapper');
+            const dotsContainer = document.getElementById('carousel-dots');
+            let currentIndex = 0;
+            const totalSlides = slidesData.length;
+
+            slidesData.forEach((slide, index) => {
+                wrapper.innerHTML += `<div class="cover-carousel-slide"><img src="${slide.img}" alt="${slide.alt}"></div>`;
+                dotsContainer.innerHTML += `<div class="carousel-dot" data-index="${index}"></div>`;
+            });
+
+            const dots = document.querySelectorAll('.carousel-dot');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            const showSlide = (index) => {
+                currentIndex = (index + totalSlides) % totalSlides;
+                wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+                dots.forEach(dot => dot.classList.remove('active'));
+                dots[currentIndex].classList.add('active');
+            };
+
+            dots.forEach(dot => dot.addEventListener('click', (e) => {
+                showSlide(parseInt(e.target.dataset.index));
+            }));
+
+            prevBtn.addEventListener('click', () => {
+                showSlide(currentIndex - 1);
+            });
+
+            nextBtn.addEventListener('click', () => {
+                showSlide(currentIndex + 1);
+            });
+
+            showSlide(0); // Initial setup
+
+            // --- Add Touch/Swipe functionality ---
+            const carouselContainer = document.getElementById('cover-carousel');
+            let touchStartX = 0;
+            let touchEndX = 0;
+            const swipeThreshold = 50; // Minimum distance for a swipe
+
+            carouselContainer.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            carouselContainer.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+
+            function handleSwipe() {
+                const swipeDistance = touchEndX - touchStartX;
+                if (Math.abs(swipeDistance) > swipeThreshold) {
+                    if (swipeDistance < 0) {
+                        // Swiped left
+                        showSlide(currentIndex + 1);
+                    } else {
+                        // Swiped right
+                        showSlide(currentIndex - 1);
+                    }
+                }
+            }
+
+            // --- Fetch and Display All Products ---
+            async function fetchAndDisplayProducts() {
+                const productGrid = document.getElementById('product-grid');
+                const productsTitle = document.getElementById('products-title');
+
+                if (!productGrid) return;
+
+                try {
+                    const response = await fetch('./json/products.json');
+                    if (!response.ok) throw new Error('Failed to fetch products');
+                    const db = await response.json();
+
+                    // Get recently viewed products for sorting
+                    const session = JSON.parse(localStorage.getItem('user_session'));
+                    let viewedProductIds = [];
+                    if (session && session.isLoggedIn) {
+                        const activityKey = `user_activity_${session.userId}`;
+                        const activity = JSON.parse(localStorage.getItem(activityKey));
+                        if (activity && activity.viewed_products) {
+                            viewedProductIds = activity.viewed_products;
+                        }
+                    }
+
+                    const allProducts = [];
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0); // Set to beginning of today
+
+                    for (const catKey in db.categories) {
+                        db.categories[catKey].products.forEach(product => {
+                            const expireDate = product.expire_date ? new Date(product.expire_date) : null;
+                            // Only add non-expired products
+                            if (!expireDate || expireDate >= today) {
+                                allProducts.push(product);
+                            }
+                        });
+                    }
+
+                    // Sort products
+                    allProducts.sort((a, b) => {
+                        const aIsViewed = viewedProductIds.includes(a.id);
+                        const aViewedIndex = aIsViewed ? viewedProductIds.indexOf(a.id) : -1;
+                        const bIsViewed = viewedProductIds.includes(b.id);
+                        const bViewedIndex = bIsViewed ? viewedProductIds.indexOf(b.id) : -1;
+
+                        // If both are viewed, sort by their position in the viewed list (most recent first)
+                        if (aIsViewed && bIsViewed) {
+                            return aViewedIndex - bViewedIndex;
+                        }
+
+                        // If only one is viewed, it comes first
+                        if (aIsViewed) return -1;
+                        if (bIsViewed) return 1;
+
+                        // Then sort by discount percentage (descending)
+                        const discountA = (a.old_price && a.old_price > a.price) ? ((a.old_price - a.price) / a.old_price) : 0;
+                        const discountB = (b.old_price && b.old_price > b.price) ? ((b.old_price - b.price) / b.old_price) : 0;
+
+                        return discountB - discountA;
+                    });
+
+                    if (allProducts.length > 0) {
+                        productGrid.innerHTML = ''; // Clear placeholder
+                        allProducts.forEach(product => {
+                            const oldPriceHtml = product.old_price ? `<span class="product-card-old-price">₾${product.old_price.toFixed(2)}</span>` : '';
+
+                            const productCard = document.createElement('a');
+                            productCard.href = `/product.html?id=${product.id}`;
+                            productCard.className = 'product-card';
+                            productCard.innerHTML = `
+                                <div class="product-card-image">
+                                    <img src="${product.images[0]}" alt="${product.name}">
+                                </div>
+                                <div class="product-card-info">
+                                    <h3 class="product-card-name">${product.name}</h3>
+                                    <div class="product-card-price-wrapper">
+                                        <span class="product-card-new-price">₾${product.price.toFixed(2)}</span>
+                                        ${oldPriceHtml}
+                                    </div>
+                                </div>
+                            `;
+                            productGrid.appendChild(productCard);
+                        });
+                        if (productsTitle) productsTitle.style.display = 'block';
+                    } else {
+                        productGrid.innerHTML = '<p>No products found.</p>';
+                    }
+                } catch (error) {
+                    console.error('Error loading products:', error);
+                    productGrid.innerHTML = '<p>Could not load products at this time.</p>';
+                }
+            }
+
+            // --- Fetch and Display Recently Viewed Products ---
+            async function fetchAndDisplayRecentlyViewed() {
+                const rvSection = document.getElementById('recently-viewed-section');
+                const rvGrid = document.getElementById('recently-viewed-grid');
+                if (!rvGrid || !rvSection) return;
+
+                const session = JSON.parse(localStorage.getItem('user_session'));
+                if (!session || !session.isLoggedIn) return; // Only for logged-in users
+
+                const activityKey = `user_activity_${session.userId}`;
+                const activity = JSON.parse(localStorage.getItem(activityKey));
+
+                if (!activity || !activity.viewed_products || activity.viewed_products.length === 0) {
+                    return; // No recently viewed products
+                }
+
+                try {
+                    const response = await fetch('./json/products.json');
+                    if (!response.ok) throw new Error('Failed to fetch products');
+                    const db = await response.json();
+
+                    const viewedProductIds = activity.viewed_products.slice(0, 15); // Let's show up to 15
+                    const viewedProducts = [];
+
+                    viewedProductIds.forEach(productId => {
+                        for (const catKey in db.categories) {
+                            const product = db.categories[catKey].products.find(p => p.id === productId);
+                            if (product) {
+                                viewedProducts.push(product);
+                                break;
+                            }
+                        }
+                    });
+
+                    if (viewedProducts.length > 0) {
+                        rvGrid.innerHTML = ''; // Clear placeholder
+                        viewedProducts.forEach(product => {
+                            const oldPriceHtml = product.old_price ? `<span class="product-card-old-price">₾${product.old_price.toFixed(2)}</span>` : '';
+                            const productCard = document.createElement('a');
+                            productCard.href = `/product.html?id=${product.id}`;
+                            productCard.className = 'product-card';
+                            productCard.innerHTML = `
+                                <div class="product-card-image"><img src="${product.images[0]}" alt="${product.name}"></div>
+                                <div class="product-card-info">
+                                    <h3 class="product-card-name">${product.name}</h3>
+                                    <div class="product-card-price-wrapper">
+                                        <span class="product-card-new-price">₾${product.price.toFixed(2)}</span>
+                                        ${oldPriceHtml}
+                                    </div>
+                                </div>`;
+                            rvGrid.appendChild(productCard);
+                        });
+                        rvSection.style.display = 'block';
+
+                        // --- Carousel Logic for Recently Viewed ---
+                        const prevBtn = document.getElementById('rv-prev-btn');
+                        const nextBtn = document.getElementById('rv-next-btn');
+                        const scrollAmount = 220 * 3; // Scroll by 3 cards
+
+                        const updateArrowVisibility = () => {
+                            const isScrollable = rvGrid.scrollWidth > rvGrid.clientWidth;
+                            if (isScrollable) {
+                                prevBtn.classList.toggle('visible', rvGrid.scrollLeft > 0);
+                                nextBtn.classList.toggle('visible', rvGrid.scrollLeft < (rvGrid.scrollWidth - rvGrid.clientWidth - 1));
+                            }
+                        };
+
+                        prevBtn.addEventListener('click', () => {
+                            rvGrid.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+                        });
+                        nextBtn.addEventListener('click', () => {
+                            rvGrid.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                        });
+                        rvGrid.addEventListener('scroll', updateArrowVisibility);
+                        window.addEventListener('resize', updateArrowVisibility); // Handle resize
+                        
+                        setTimeout(updateArrowVisibility, 100); // Initial check
+                    }
+
+                } catch (error) {
+                    console.error('Error loading recently viewed products:', error);
+                }
+            }
+
+            fetchAndDisplayRecentlyViewed();
+            fetchAndDisplayProducts();
+        });
+    </script>
+</body>
+</html>

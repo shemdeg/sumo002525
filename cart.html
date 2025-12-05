@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SUMO - Your shopping cart. | SUMO - თქვენი საყიდლების კალათა.">
+    <meta name="keywords" content="sumo, სუმო, ფასდაკლებების საიტი, მარკეტპლეისი, ონლაინ შოპინგი, შეთავაზებები, cart, basket, კალათა">
+    <title>კალათა - SUMO</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="nav.css">
+    <style>
+        @font-face {
+            font-family: 'TBCContractica';
+            src: url('./font/TBCContracticaCAPS-Light.ttf') format('truetype');
+            font-weight: 300;
+        }
+        @font-face {
+            font-family: 'TBCContractica';
+            src: url('./font/TBCContracticaCAPS-Regular.ttf') format('truetype');
+            font-weight: normal;
+        }
+        @font-face {
+            font-family: 'TBCContractica';
+            src: url('./font/TBCContracticaCAPS-Bold.ttf') format('truetype');
+            font-weight: bold;
+        }
+
+        :root {
+            --background: #ffffff;
+            --accent: #f1560e;
+            --text: #000000;
+            --muted-text: #888888;
+            --header-height: 70px;
+            --navbar: var(--accent);
+            --navbar-text: #fff;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'TBCContractica', sans-serif;
+            margin: 0;
+            background-color: #f5f5f5;
+            color: var(--text);
+        }
+        .content-wrapper {
+            padding-top: var(--header-height);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: calc(var(--header-height) + 70px) 12px 12px 12px;
+        }
+
+        .cart-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .cart-items-list, .cart-summary {
+            background-color: var(--background);
+            padding: 24px;
+            border-radius: 16px;
+        }
+
+        .cart-items-list h1, .cart-summary h2 {
+            font-size: 1.8rem;
+            margin-top: 0;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-decoration: none;
+            color: var(--text);
+        }
+        .cart-item-name:hover {
+            color: var(--accent);
+        }
+
+        .cart-item-price-wrapper {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .cart-item-price {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .cart-item-old-price {
+            font-size: 0.9rem;
+            color: var(--muted-text);
+            text-decoration: line-through;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: auto; /* Pushes actions to the bottom */
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quantity-control button {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: #fafafa;
+            cursor: pointer;
+        }
+
+        .remove-btn {
+            color: var(--muted-text);
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .remove-btn:hover {
+            color: #d32f2f;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .summary-total {
+            font-weight: bold;
+            font-size: 1.3rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+        }
+
+        .summary-saved {
+            color: #4CAF50; /* A nice green for savings */
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background-color: var(--accent);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            font-family: 'TBCContractica', sans-serif;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 16px;
+        }
+        .checkout-btn:hover {
+            background-color: #d84a0c;
+        }
+
+        .empty-cart-message {
+            text-align: center;
+            padding: 48px;
+        }
+
+        @media (max-width: 768px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+            .content-wrapper {
+                padding-top: 130px; /* Adjusted top padding for taller mobile header */
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="nav-placeholder"></div>
+    <main class="content-wrapper">
+        <div id="cart-view">
+            <!-- Cart content will be rendered here by JS -->
+        </div>
+    </main>
+    <script src="nav.js"></script>
+    <script>
+        async function getDatabase() {
+            try {
+                const response = await fetch('./json/products.json');
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                return await response.json();
+            } catch (error) {
+                console.error('Error fetching database:', error);
+                return null;
+            }
+        }
+
+        function findProductById(db, productId) {
+            for (const catKey in db.categories) {
+                const product = db.categories[catKey].products.find(p => p.id === productId);
+                if (product) return product;
+            }
+            return null;
+        }
+
+        async function displayCart() {
+            const cartView = document.getElementById('cart-view');
+            const session = JSON.parse(localStorage.getItem('user_session'));
+
+            if (!session || !session.isLoggedIn) {
+                cartView.innerHTML = `<div class="cart-items-list empty-cart-message"><h1>წვდომა შეზღუდულია</h1><p>კალათის სანახავად გთხოვთ, <a href="/signin.html?redirect=/cart.html">გაიაროთ ავტორიზაცია</a>.</p></div>`;
+                return;
+            }
+
+            const db = await getDatabase();
+            if (!db) {
+                cartView.innerHTML = `<div class="cart-items-list empty-cart-message"><p>პროდუქტის მონაცემების ჩატვირთვა ვერ მოხერხდა.</p></div>`;
+                return;
+            }
+
+            const allCarts = JSON.parse(localStorage.getItem('user_carts')) || {};
+            const userCart = allCarts[session.userId] || [];
+
+            if (userCart.length === 0) {
+                cartView.innerHTML = `<div class="cart-items-list empty-cart-message"><h1>თქვენი კალათა ცარიელია</h1><p>როგორც ჩანს, კალათაში ჯერ არაფერი დაგიმატებიათ.</p></div>`;
+                return;
+            }
+
+            let cartItemsHtml = '';
+            let subtotal = 0;
+            let totalSaved = 0;
+
+            userCart.forEach(item => {
+                const product = findProductById(db, item.productId);
+                if (product) {
+                    const itemTotal = product.price * item.quantity;
+                    subtotal += itemTotal;
+
+                    let oldPriceHtml = '';
+                    if (product.old_price && product.old_price > product.price) {
+                        totalSaved += (product.old_price - product.price) * item.quantity;
+                        oldPriceHtml = `<span class="cart-item-old-price">₾${product.old_price.toFixed(2)}</span>`;
+                    }
+
+                    cartItemsHtml += `
+                        <div class="cart-item" data-product-id="${product.id}">
+                            <img src="${product.images[0]}" alt="${product.name}" class="cart-item-image">
+                            <div class="cart-item-details">
+                                <a href="/product.html?id=${product.id}" class="cart-item-name">${product.name}</a>
+                                <div class="cart-item-price-wrapper"><span class="cart-item-price">₾${product.price.toFixed(2)}</span>${oldPriceHtml}</div>
+                                <div class="cart-item-actions">
+                                    <div class="quantity-control">
+                                        <span>რაოდენობა: ${item.quantity}</span>
+                                    </div>
+                                    <button class="remove-btn"><span class="material-symbols-rounded">delete</span>წაშლა</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            const savedHtml = totalSaved > 0 ? `<div class="summary-row summary-saved"><span>თქვენ დაზოგეთ</span><span>₾${totalSaved.toFixed(2)}</span></div>` : '';
+
+            cartView.innerHTML = `
+                <div class="cart-container">
+                    <div class="cart-items-list">
+                        <h1>თქვენი კალათა (${userCart.length})</h1>
+                        ${cartItemsHtml}
+                    </div>
+                    <div class="cart-summary">
+                        <h2>ჯამი</h2>
+                        <div class="summary-row">
+                            <span>შუალედური ჯამი</span>
+                            <span>₾${subtotal.toFixed(2)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>მიწოდება</span>
+                            <span>უფასო</span>
+                        </div>
+                        ${savedHtml}
+                        <div class="summary-row summary-total">
+                            <span>სრული ჯამი</span>
+                            <span>₾${subtotal.toFixed(2)}</span>
+                        </div>
+                        <button class="checkout-btn">გადახდა</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleRemoveFromCart(event) {
+            if (!event.target.closest('.remove-btn')) return;
+
+            const cartItemElement = event.target.closest('.cart-item');
+            const productId = cartItemElement.dataset.productId;
+
+            const session = JSON.parse(localStorage.getItem('user_session'));
+            if (!session || !session.isLoggedIn) return;
+
+            let allCarts = JSON.parse(localStorage.getItem('user_carts')) || {};
+            let userCart = allCarts[session.userId] || [];
+
+            // Filter out the item to be removed
+            userCart = userCart.filter(item => item.productId !== productId);
+
+            // Update the cart in localStorage
+            allCarts[session.userId] = userCart;
+            localStorage.setItem('user_carts', JSON.stringify(allCarts));
+
+            // Re-render the cart view
+            displayCart();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            displayCart();
+            const cartView = document.getElementById('cart-view');
+            cartView.addEventListener('click', handleRemoveFromCart);
+        });
+    </script>
+</body>
+</html>
